@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التكليفات والمشاريع - أكاديمية البرمجة المتكاملة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary-color: #4e54c8;
+            --secondary-color: #8f94fb;
+            --accent-color: #ff6b6b;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --text-color: #333;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-success {
+            background: var(--success-color);
+        }
+
+        .btn-warning {
+            background: var(--warning-color);
+            color: var(--dark-color);
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: 0;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            padding: 15px 0;
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            padding: 10px 0;
+            background-color: rgba(255, 255, 255, 0.98);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            margin-left: 10px;
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-item {
+            position: relative;
+            margin: 0 10px;
+        }
+
+        .nav-link {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color);
+            background-color: rgba(78, 84, 200, 0.1);
+        }
+
+        .nav-link.active {
+            color: var(--primary-color);
+            background-color: rgba(78, 84, 200, 0.1);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        /* Assignments Section */
+        .assignments-section {
+            padding-top: 150px;
+            min-height: 100vh;
+        }
+
+        .assignments-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        @media (max-width: 992px) {
+            .assignments-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Category Selection */
+        .category-selection {
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            padding: 30px;
+            height: fit-content;
+        }
+
+        .category-title {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            color: var(--primary-color);
+            text-align: center;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .category-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .category-option {
+            padding: 15px 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .category-option:hover {
+            background: rgba(78, 84, 200, 0.1);
+            transform: translateX(-5px);
+        }
+
+        .category-option.active {
+            background: rgba(78, 84, 200, 0.1);
+            border-color: var(--primary-color);
+            transform: translateX(-5px);
+        }
+
+        .option-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--primary-color);
+        }
+
+        .option-description {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .sub-options {
+            margin-top: 10px;
+            padding-right: 20px;
+            display: none;
+        }
+
+        .sub-option {
+            padding: 10px 15px;
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid #e9ecef;
+        }
+
+        .sub-option:hover {
+            background: rgba(78, 84, 200, 0.05);
+            border-color: var(--primary-color);
+        }
+
+        .sub-option.active {
+            background: rgba(78, 84, 200, 0.1);
+            border-color: var(--primary-color);
+        }
+
+        /* Assignment Workspace */
+        .assignment-workspace {
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .workspace-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .workspace-title {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .difficulty-indicator {
+            display: flex;
+            gap: 5px;
+        }
+
+        .difficulty-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #e9ecef;
+        }
+
+        .difficulty-dot.active {
+            background: var(--primary-color);
+        }
+
+        .question-container {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-right: 4px solid var(--primary-color);
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .question-example {
+            background: #e9ecef;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+
+        .solution-container {
+            margin-bottom: 25px;
+        }
+
+        .solution-label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .solution-input {
+            width: 100%;
+            min-height: 150px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 1rem;
+            resize: vertical;
+            transition: var(--transition);
+        }
+
+        .solution-input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(78, 84, 200, 0.2);
+            outline: none;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .action-buttons .btn {
+            flex: 1;
+        }
+
+        /* AI Assistant */
+        .ai-assistant {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 1px solid #e9ecef;
+        }
+
+        .assistant-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .assistant-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            margin-left: 15px;
+        }
+
+        .assistant-title {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .assistant-messages {
+            max-height: 200px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+        }
+
+        .message {
+            margin-bottom: 10px;
+            padding: 10px 15px;
+            border-radius: 8px;
+            max-width: 80%;
+        }
+
+        .message.user {
+            background: rgba(78, 84, 200, 0.1);
+            margin-right: auto;
+            border-bottom-right-radius: 0;
+        }
+
+        .message.assistant {
+            background: rgba(255, 107, 107, 0.1);
+            margin-left: auto;
+            border-bottom-left-radius: 0;
+        }
+
+        .assistant-input-container {
+            display: flex;
+            gap: 10px;
+        }
+
+        .assistant-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .assistant-input:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        .assistant-send {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            width: 45px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .assistant-send:hover {
+            background: var(--secondary-color);
+        }
+
+        /* Projects Section */
+        .projects-section {
+            background: #f8f9fa;
+            padding: 80px 0;
+        }
+
+        .projects-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            background: white;
+            border-radius: 30px;
+            padding: 5px;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: var(--shadow);
+        }
+
+        .project-tab {
+            padding: 12px 30px;
+            cursor: pointer;
+            font-weight: 600;
+            border-radius: 25px;
+            transition: var(--transition);
+        }
+
+        .project-tab.active {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .project-content {
+            padding: 25px;
+        }
+
+        .project-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .project-description {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .project-difficulty {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .difficulty-label {
+            font-weight: 600;
+            margin-left: 8px;
+            color: var(--primary-color);
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .project-tag {
+            background: rgba(78, 84, 200, 0.1);
+            color: var(--primary-color);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+            padding-right: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                flex-direction: column;
+                background-color: white;
+                width: 80%;
+                height: calc(100vh - 70px);
+                transition: var(--transition);
+                box-shadow: var(--shadow);
+                padding-top: 20px;
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .nav-item {
+                margin: 10px 0;
+            }
+
+            .assignments-section {
+                padding-top: 120px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .projects-tabs {
+                flex-direction: column;
+                width: 100%;
+                border-radius: 15px;
+            }
+
+            .project-tab {
+                text-align: center;
+                border-radius: 0;
+            }
+
+            .project-tab:first-child {
+                border-radius: 15px 15px 0 0;
+            }
+
+            .project-tab:last-child {
+                border-radius: 0 0 15px 15px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .category-selection, .assignment-workspace {
+                padding: 20px;
+            }
+
+            .workspace-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <div class="logo-img">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="45" fill="none" stroke="#4e54c8" stroke-width="3"/>
+                        <path d="M30,30 L70,70 M70,30 L30,70" stroke="#4e54c8" stroke-width="3"/>
+                        <circle cx="50" cy="50" r="15" fill="#4e54c8"/>
+                    </svg>
+                </div>
+                <div class="logo-text">أكاديمية البرمجة المتكاملة</div>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">الرئيسية</a></li>
+                <li class="nav-item"><a href="./rodmap.html" class="nav-link">خارطة الطريق</a></li>
+                <li class="nav-item"><a href="index.html#courses" class="nav-link">الكورسات</a></li>
+                <li class="nav-item"><a href="./project.html" class="nav-link active">التكليفات والمشاريع</a></li>
+                <li class="nav-item"><a href="./pro.html" class="nav-link">الملف الشخصي</a></li>
+            </ul>
+            
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Assignments Section -->
+    <section class="assignments-section">
+        <div class="container">
+            <h2 class="section-title">التكليفات والمشاريع</h2>
+            
+            <div class="assignments-container">
+                <!-- Category Selection -->
+                <div class="category-selection">
+                    <h3 class="category-title">اختر مجال التكليف</h3>
+                    
+                    <div class="category-options">
+                        <!-- Programming Basics -->
+                        <div class="category-option active" data-category="basics">
+                            <div class="option-title">تكليفات أساسيات البرمجة</div>
+                            <div class="option-description">تمارين في أساسيات البرمجة والخوارزميات</div>
+                            
+                            <div class="sub-options active">
+                                <div class="sub-option active" data-language="c">لغة C</div>
+                                <div class="sub-option" data-language="cpp">لغة C++</div>
+                                <div class="sub-option" data-language="csharp">لغة C#</div>
+                                <div class="sub-option" data-language="sql">لغة SQL</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Specialization -->
+                        <div class="category-option" data-category="specialization">
+                            <div class="option-title">تكليفات الاختصاص</div>
+                            <div class="option-description">تمارين متقدمة في مجالات التخصص</div>
+                            
+                            <div class="sub-options">
+                                <div class="sub-option" data-specialization="frontend">مسار Frontend</div>
+                                <div class="sub-option" data-specialization="backend">مسار Backend</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Assignment Workspace -->
+                <div class="assignment-workspace">
+                    <div class="workspace-header">
+                        <h3 class="workspace-title" id="workspace-title">تكليفات لغة C</h3>
+                        <div class="difficulty-indicator">
+                            <div class="difficulty-dot active"></div>
+                            <div class="difficulty-dot"></div>
+                            <div class="difficulty-dot"></div>
+                            <div class="difficulty-dot"></div>
+                            <div class="difficulty-dot"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="question-container">
+                        <div class="question-text" id="question-text">
+                            اكتب برنامجاً في لغة C يطلب من المستخدم إدخال عدد صحيح، ثم يطبع جميع الأعداد الزوجية من 1 إلى هذا العدد.
+                        </div>
+                        <div class="question-example">
+                            مثال:<br>
+                            أدخل عدداً صحيحاً: 10<br>
+                            الأعداد الزوجية من 1 إلى 10 هي:<br>
+                            2, 4, 6, 8, 10
+                        </div>
+                    </div>
+                    
+                    <div class="solution-container">
+                        <label class="solution-label" for="solution-input">الحل:</label>
+                        <textarea class="solution-input" id="solution-input" placeholder="اكتب حلّك هنا..."></textarea>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="btn btn-success" id="submit-btn">تقديم الحل</button>
+                        <button class="btn btn-outline" id="hint-btn">طلب مساعدة</button>
+                        <button class="btn btn-warning" id="next-btn">السؤال التالي</button>
+                    </div>
+                    
+                    <!-- AI Assistant -->
+                    <div class="ai-assistant">
+                        <div class="assistant-header">
+                            <div class="assistant-avatar">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="assistant-title">مساعد الذكاء الاصطناعي</div>
+                        </div>
+                        
+                        <div class="assistant-messages" id="assistant-messages">
+                            <div class="message assistant">
+                                مرحباً! أنا مساعدك الذكي. يمكنني مساعدتك في حل التكليفات والإجابة على أسئلتك.
+                            </div>
+                        </div>
+                        
+                        <div class="assistant-input-container">
+                            <input type="text" class="assistant-input" id="assistant-input" placeholder="اكتب سؤالك هنا...">
+                            <button class="assistant-send" id="assistant-send">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects-section">
+        <div class="container">
+            <h2 class="section-title">المشاريع العملية</h2>
+            
+            <div class="projects-tabs">
+                <div class="project-tab active" data-project-category="basics">أساسيات البرمجة</div>
+                <div class="project-tab" data-project-category="frontend">مسار Frontend</div>
+                <div class="project-tab" data-project-category="backend">مسار Backend</div>
+            </div>
+            
+            <div class="projects-grid" id="projects-grid">
+                <!-- Basics Projects -->
+                <div class="project-card">
+                    <img src="https://via.placeholder.com/400x200/4e54c8/ffffff?text=Calculator" alt="آلة حاسبة" class="project-image">
+                    <div class="project-content">
+                        <h4 class="project-title">آلة حاسبة متقدمة</h4>
+                        <p class="project-description">قم ببناء آلة حاسبة تدعم العمليات الأساسية والمتقدمة مع واجهة مستخدم جذابة.</p>
+                        <div class="project-difficulty">
+                            <span class="difficulty-label">الصعوبة:</span>
+                            <div class="difficulty-indicator">
+                                <div class="difficulty-dot active"></div>
+                                <div class="difficulty-dot active"></div>
+                                <div class="difficulty-dot"></div>
+                                <div class="difficulty-dot"></div>
+                                <div class="difficulty-dot"></div>
+                            </div>
+                        </div>
+                        <div class="project-tags">
+                            <span class="project-tag">C++</span>
+                            <span class="project-tag">واجهة المستخدم</span>
+                            <span class="project-tag">العمليات الحسابية</span>
+                        </div>
+                        <button class="btn">بدء المشروع</button>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <img src="https://via.placeholder.com/400x200/8f94fb/ffffff?text=Database" alt="نظام قاعدة بيانات" class="project-image">
+                    <div class="project-content">
+                        <h4 class="project-title">نظام إدارة الطلبات</h4>
+                        <p class="project-description">صمم نظاماً لإدارة الطلبات باستخدام SQL مع واجهة لإضافة وحذف وتعديل البيانات.</p>
+                        <div class="project-difficulty">
+                            <span class="difficulty-label">الصعوبة:</span>
+                            <div class="difficulty-indicator">
+                                <div class="difficulty-dot active"></div>
+                                <div class="difficulty-dot active"></div>
+                                <div class="difficulty-dot active"></div>
+                                <div class="difficulty-dot"></div>
+                                <div class="difficulty-dot"></div>
+                            </div>
+                        </div>
+                        <div class="project-tags">
+                            <span class="project-tag">SQL</span>
+                            <span class="project-tag">قواعد البيانات</span>
+                            <span class="project-tag">الاستعلامات</span>
+                        </div>
+                        <button class="btn">بدء المشروع</button>
+                    </div>
+                </div>
+                
+                <!-- Frontend Projects -->
+                <div class="project-card" style="display: none;">
+                    <img src="https://via.placeholder.com/400x200/ff6b6b/ffffff?text=E-commerce" alt="متجر إلكتروني" class="project-image">
+                    <div class="project-content">
+                        <h4 class="project-title">متجر إلكتروني متكامل</h4>
+                        <p class="project-description">أنشئ متجراً إلكترونياً كاملاً باستخدام React مع سلة تسوق ونظام تصفية للمنتجات.</p>
+                        <div class="project-difficulty">
+                            <span class="difficulty-label">الصعوبة:</span>
+                            <div class="difficulty-indicator">
+                                <div class="difficulty-dot active"></div>
+                                <div class="difficulty-dot active"></div>
+                                <div class="difficulty-dot active"></div>
+                                <div class="difficulty-dot active"></div>
+                                <div class="difficulty-dot"></div>
+                            </div>
+                        </div>
+                        <div class="project-tags">
+                            <span class="project-tag">React</span>
+                            <span class="project-tag">JavaScript</span>
+                            <span class="project-tag">CSS</span>
+                        </div>
+                        <button class="btn">بدء المشروع</button>
+                    </div>
+                </div>
+                
+                <!-- Backend Projects -->
+                <div class="project-card" style="display: none;">
+                    <img src="https://via.placeholder.com/400x200/28a745/ffffff?text=API" alt="نظام API" class="project-image">
+                    <div class="project-content">
+                        <h4 class="project-title">نظام API للمستخدمين</h4>
+                        <p class="project-description">طور نظام API كامل لإدارة المستخدمين باستخدام Node.js مع نظام مصادقة آمن.</p>
+                        <div class="project-difficulty">
+                            <span class="difficulty-label">الصعوبة:</span>
+                            <div class="difficulty-indicator">
+                                <div class="difficulty-dot active"></div>
+                                <div class="difficulty-dot active"></div>
+                                <div class="difficulty-dot active"></div>
+                                <div class="difficulty-dot active"></div>
+                                <div class="difficulty-dot active"></div>
+                            </div>
+                        </div>
+                        <div class="project-tags">
+                            <span class="project-tag">Node.js</span>
+                            <span class="project-tag">Express</span>
+                            <span class="project-tag">MongoDB</span>
+                        </div>
+                        <button class="btn">بدء المشروع</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>أكاديمية البرمجة المتكاملة</h3>
+                    <p>نحن نؤمن بقوة البرمجة في تغيير المستقبل. مهمتنا هي تمكين الأفراد من خلال تعليم البرمجة عالي الجودة.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="index.html#roadmap">خارطة الطريق</a></li>
+                        <li><a href="index.html#courses">الكورسات</a></li>
+                        <li><a href="assignments.html">التكليفات والمشاريع</a></li>
+                        <li><a href="profile.html">الملف الشخصي</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>اتصل بنا</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> info@coding-academy.com</li>
+                        <li><i class="fas fa-phone"></i> +966 123 456 789</li>
+                        <li><i class="fas fa-map-marker-alt"></i> الرياض، المملكة العربية السعودية</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2023 أكاديمية البرمجة المتكاملة. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+
+        hamburger.addEventListener('click', function() {
+            navMenu.classList.toggle('active');
+            hamburger.innerHTML = navMenu.classList.contains('active') ? 
+                '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+
+        // Category Selection
+        const categoryOptions = document.querySelectorAll('.category-option');
+        const subOptions = document.querySelectorAll('.sub-option');
+
+        categoryOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                // Update active category
+                categoryOptions.forEach(opt => opt.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Show/hide sub-options
+                const subOptionsContainer = this.querySelector('.sub-options');
+                if (subOptionsContainer) {
+                    categoryOptions.forEach(opt => {
+                        const otherSubOptions = opt.querySelector('.sub-options');
+                        if (otherSubOptions && otherSubOptions !== subOptionsContainer) {
+                            otherSubOptions.style.display = 'none';
+                        }
+                    });
+                    
+                    if (subOptionsContainer.style.display === 'block') {
+                        subOptionsContainer.style.display = 'none';
+                    } else {
+                        subOptionsContainer.style.display = 'block';
+                    }
+                }
+                
+                // Update workspace based on category
+                updateWorkspace();
+            });
+        });
+
+        // Sub-option Selection
+        subOptions.forEach(option => {
+            option.addEventListener('click', function(e) {
+                e.stopPropagation();
+                
+                // Update active sub-option
+                const parentCategory = this.closest('.category-option');
+                const siblingOptions = parentCategory.querySelectorAll('.sub-option');
+                siblingOptions.forEach(opt => opt.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Update workspace
+                updateWorkspace();
+            });
+        });
+
+        // Project Tabs
+        const projectTabs = document.querySelectorAll('.project-tab');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        projectTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Update active tab
+                projectTabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Show/hide projects based on category
+                const category = this.dataset.projectCategory;
+                projectCards.forEach(card => {
+                    if (category === 'basics') {
+                        card.style.display = card.querySelector('.project-tag').textContent.includes('C++') || 
+                                           card.querySelector('.project-tag').textContent.includes('SQL') ? 
+                                           'block' : 'none';
+                    } else if (category === 'frontend') {
+                        card.style.display = card.querySelector('.project-tag').textContent.includes('React') ? 
+                                           'block' : 'none';
+                    } else if (category === 'backend') {
+                        card.style.display = card.querySelector('.project-tag').textContent.includes('Node.js') ? 
+                                           'block' : 'none';
+                    }
+                });
+            });
+        });
+
+        // Update Workspace Function
+        function updateWorkspace() {
+            const activeCategory = document.querySelector('.category-option.active');
+            const activeSubOption = activeCategory.querySelector('.sub-option.active');
+            
+            if (activeCategory.dataset.category === 'basics') {
+                document.getElementById('workspace-title').textContent = `تكليفات ${getLanguageName(activeSubOption.dataset.language)}`;
+                loadQuestion(activeSubOption.dataset.language);
+            } else {
+                document.getElementById('workspace-title').textContent = `تكليفات ${getSpecializationName(activeSubOption.dataset.specialization)}`;
+                loadQuestion(activeSubOption.dataset.specialization);
+            }
+        }
+
+        // Get Language Name
+        function getLanguageName(lang) {
+            const languages = {
+                'c': 'لغة C',
+                'cpp': 'لغة C++',
+                'csharp': 'لغة C#',
+                'sql': 'لغة SQL'
+            };
+            return languages[lang] || lang;
+        }
+
+        // Get Specialization Name
+        function getSpecializationName(spec) {
+            const specializations = {
+                'frontend': 'مسار Frontend',
+                'backend': 'مسار Backend'
+            };
+            return specializations[spec] || spec;
+        }
+
+        // Question Bank
+        const questionBank = {
+            'c': [
+                {
+                    question: "اكتب برنامجاً في لغة C يطلب من المستخدم إدخال عدد صحيح، ثم يطبع جميع الأعداد الزوجية من 1 إلى هذا العدد.",
+                    example: "مثال:\nأدخل عدداً صحيحاً: 10\nالأعداد الزوجية من 1 إلى 10 هي:\n2, 4, 6, 8, 10",
+                    difficulty: 1
+                },
+                {
+                    question: "اكتب دالة في لغة C تقبل عدداً صحيحاً وتعيد مضروب هذا العدد (Factorial).",
+                    example: "مثال:\nمضروب 5 هو: 120",
+                    difficulty: 2
+                },
+                {
+                    question: "اكتب برنامجاً في لغة C يقرأ مصفوفة من الأعداد الصحيحة ثم يطبع أكبر عنصر فيها.",
+                    example: "مثال:\nالمصفوفة: [3, 7, 2, 9, 1]\nأكبر عنصر هو: 9",
+                    difficulty: 3
+                }
+            ],
+            'cpp': [
+                {
+                    question: "اكتب برنامجاً في لغة C++ يستخدم الكائنات لتمثيل طالب مع خصائص الاسم والعمر والدرجة.",
+                    example: "مثال:\nالاسم: أحمد, العمر: 20, الدرجة: 95",
+                    difficulty: 2
+                }
+            ],
+            'frontend': [
+                {
+                    question: "أنشئ صفحة ويب باستخدام HTML و CSS تحتوي على شريط تنقل وقسم رئيسي مع تصميم متجاوب.",
+                    example: "يجب أن يتكيف التصميم مع أحجام الشاشات المختلفة",
+                    difficulty: 2
+                }
+            ],
+            'backend': [
+                {
+                    question: "اكتب API بسيط باستخدام Node.js و Express يقوم بإرجاع قائمة من المستخدمين.",
+                    example: "GET /users يجب أن يعيد مصفوفة من كائنات المستخدمين",
+                    difficulty: 3
+                }
+            ]
+        };
+
+        // Current Question Index
+        let currentQuestionIndex = 0;
+        let currentLanguage = 'c';
+
+        // Load Question Function
+        function loadQuestion(language) {
+            currentLanguage = language;
+            const questions = questionBank[language] || questionBank['c'];
+            
+            if (questions.length > 0) {
+                const question = questions[currentQuestionIndex % questions.length];
+                document.getElementById('question-text').textContent = question.question;
+                document.getElementById('question-example').textContent = question.example;
+                
+                // Update difficulty indicator
+                const difficultyDots = document.querySelectorAll('.difficulty-dot');
+                difficultyDots.forEach((dot, index) => {
+                    if (index < question.difficulty) {
+                        dot.classList.add('active');
+                    } else {
+                        dot.classList.remove('active');
+                    }
+                });
+            }
+        }
+
+        // Submit Solution
+        document.getElementById('submit-btn').addEventListener('click', function() {
+            const solution = document.getElementById('solution-input').value.trim();
+            if (solution === '') {
+                alert('يرجى كتابة حل قبل التقديم');
+                return;
+            }
+            
+            // Simulate AI evaluation
+            const isCorrect = Math.random() > 0.3; // 70% chance of being correct
+            
+            if (isCorrect) {
+                alert('مبروك! الحل صحيح.');
+                addAssistantMessage('مبروك! حلّك صحيح. يمكنك الانتقال إلى السؤال التالي.', 'assistant');
+            } else {
+                alert('الحل غير صحيح. حاول مرة أخرى أو اطلب المساعدة.');
+                addAssistantMessage('حلّك يحتاج إلى بعض التعديلات. هل تريد مساعدة؟', 'assistant');
+            }
+        });
+
+        // Next Question
+        document.getElementById('next-btn').addEventListener('click', function() {
+            currentQuestionIndex++;
+            loadQuestion(currentLanguage);
+            document.getElementById('solution-input').value = '';
+            addAssistantMessage('تم تحميل سؤال جديد. حظاً موفقاً!', 'assistant');
+        });
+
+        // Hint Button
+        document.getElementById('hint-btn').addEventListener('click', function() {
+            const hints = {
+                'c': [
+                    "يمكنك استخدام حلقة for للتكرار من 1 إلى العدد المدخل",
+                    "استخدم العامل % للتحقق من أن العدد زوجي (عدد % 2 == 0)",
+                    "تذكر استخدام printf للطباعة و scanf لقراءة المدخلات"
+                ],
+                'cpp': [
+                    "استخدم الكلمة المفتاحية class لتعريف صنف الطالب",
+                    "عرف خصائص name و age و grade داخل الصنف",
+                    "استخدم public لجعل الخصائص متاحة خارج الصنف"
+                ],
+                'frontend': [
+                    "استخدم عنصر nav لشريط التنقل",
+                    "استخدم media queries لجعل التصميم متجاوباً",
+                    "يمكنك استخدام Flexbox أو Grid لتنظيم المحتوى"
+                ],
+                'backend': [
+                    "استخدم Express.js لإنشاء الخادم",
+                    "عرف route للـ GET /users",
+                    "ارجع مصفوفة من كائنات المستخدمين باستخدام res.json()"
+                ]
+            };
+            
+            const languageHints = hints[currentLanguage] || hints['c'];
+            const randomHint = languageHints[Math.floor(Math.random() * languageHints.length)];
+            addAssistantMessage(`تلميح: ${randomHint}`, 'assistant');
+        });
+
+        // AI Assistant
+        const assistantMessages = document.getElementById('assistant-messages');
+        const assistantInput = document.getElementById('assistant-input');
+        const assistantSend = document.getElementById('assistant-send');
+
+        function addAssistantMessage(text, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('message', sender);
+            messageDiv.textContent = text;
+            assistantMessages.appendChild(messageDiv);
+            assistantMessages.scrollTop = assistantMessages.scrollHeight;
+        }
+
+        assistantSend.addEventListener('click', function() {
+            sendMessage();
+        });
+
+        assistantInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        function sendMessage() {
+            const message = assistantInput.value.trim();
+            if (message === '') return;
+            
+            addAssistantMessage(message, 'user');
+            assistantInput.value = '';
+            
+            // Simulate AI response
+            setTimeout(() => {
+                const responses = [
+                    "هذا سؤال جيد! يمكنني مساعدتك في ذلك.",
+                    "لحل هذه المشكلة، يمكنك اتباع الخطوات التالية...",
+                    "أعتقد أنك على الطريق الصحيح. هل تحتاج إلى مزيد من التوضيح؟",
+                    "هناك عدة طرق لحل هذه المسألة. إحداها هي...",
+                    "رائع! هذا التوجه صحيح. يمكنك تحسين الحل بـ...",
+                    "مرحباً! كيف يمكنني مساعدتك اليوم؟",
+                    "إذا واجهتك أي صعوبة، لا تتردد في سؤالي عن أي جزء محدد."
+                ];
+                
+                const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                addAssistantMessage(randomResponse, 'assistant');
+            }, 1000);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadQuestion('c');
+            addAssistantMessage('مرحباً! أنا مساعدك الذكي. يمكنني مساعدتك في حل التكليفات والإجابة على أسئلتك.', 'assistant');
+        });
+    </script>
+</body>
+</html>
